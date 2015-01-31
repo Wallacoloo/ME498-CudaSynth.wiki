@@ -20,4 +20,7 @@ I must say that (3) seems like the best option, and the added complexity is real
 
 Transformations in the frequency domain
 ========
-(how do we store frequency data and apply transforms to it before converting it to the time domain?)
+
+Each effect operates on a single partial and at a single time (save for delay). After we've applied any detuning, then the phase of our wave is not changed by the effects. The only things changed are **partial volume** and **stereo pan**. In fact, the only planned effects that operate in stereo mode are the stereo pan and the delay, both of which could be placed at the end of the effect chain. Both of them work in the idea of panning a mono channel by an angle, rather than performing operations on individual channels. Thus, it makes more sense to store this information as a volume and a stereo pan (magnitude and angle), rather than a left-channel volume and a right-channel volume (component form), until the point at which partials are converted into the time domain.
+
+In summary, the only information that an effect can transform is **volume** and **stereo pan** (power, angle).
