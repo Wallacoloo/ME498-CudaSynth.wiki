@@ -28,12 +28,18 @@ Step 4 requires the following:
 The goal of step 5 is to create a function A(t, w) to describe the amplitude of the partial with frequency w at time t. We treat this separately than step 3 ( A(t, idx) ) in order to easily create filter sweeps, etc.
 Step 5 requires:
 * A **line graph** where X represents frequency and Y represents amplitude. The user can essentially manipulate a set of points that are connected linearly (and potentially add more points, up to a fixed limit?)
-* ADSR+LFO Mix knob to control the mixing level of the filter.
-* ADSR+LFO Shift knob that shifts the entire plot left/right.
+* ADSR+Depth+LFO Mix knob to control the mixing level of the filter.
+* ADSR+Depth+LFO Shift knob that shifts the entire plot left/right.
+
 
 Step 6 requires:
 * Some way to control the time between each successive delay.
 * Some way to control the amplitude of each successive delay.
 * Some way to control the spatial location of each successive delay.
 
-Delay is a bit tricky - view the wiki page on delay.
+Delay is a bit tricky - view the wiki page for more info
+
+Using the approach in the time domain where we buffer into the future, the parameters would be:
+* Spacing knob to indicate time between each echo.
+* Decay rate that indicates the amplitude lost *per echo*
+* ADSR+Depth+LFO pan knob that indicates the amount to pan each echo, relative to the previous one.
