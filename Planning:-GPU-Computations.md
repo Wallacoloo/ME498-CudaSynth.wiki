@@ -1,9 +1,9 @@
 Computation ordering
 ========
 
-There are many ways to break up the computation on the GPU side. We could:
-1. Have each thread evaluate each partial at a specific sample
-2. Have each thread evaluate a single partial at all samples.
+There are many ways to break up the computation on the GPU side. We could:  
+1. Have each thread evaluate each partial at a specific sample.  
+2. Have each thread evaluate a single partial at all samples.  
 
 It's important to note that the partial frequencies *are* detuned - they aren't necessarily multiples of some fundamental frequency.
 
