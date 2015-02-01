@@ -16,7 +16,9 @@ It's important to note that the partial frequencies *are* detuned - they aren't 
 
 5. We can use (1), but try to avoid calculating sincosf() for every partial by using more efficient routines. For example, calculate exp(iw) for each partial frequency, w, and then compute each partials next value using a complex multiplication, as in (2), but where the multiplicand is obtained via indexing the table. This again uses a lot of memory, and actually *harms* performance if we have to recalculate this table from block to block (as is the case when the detune parameters change).
 
-I must say that (3) seems like the best option, and the added complexity is really quite minimal.
+6. We can use (2) along with a value reduction formula like the ones described [here](http://supercomputingblog.com/cuda/cuda-tutorial-3-thread-communication/). At the end of each sample calculation, and given 256 threads, than the lower 128 threads add their output to the upper 128 threads. Next, the lower 64 threads add their output to the next 64 threads, and so on, until there's only 1 thread left - that is the actual output. One downside to this approach is that it puts the majority of threads idle for some portion of time. It also makes things a bit different when the number of threads differs from the number of partials.
+
+(3) or perhaps (6) seem like the best answers.
 
 Transformations in the frequency domain
 ========
