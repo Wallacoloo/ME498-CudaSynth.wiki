@@ -1,1 +1,1 @@
-Welcome to the ME498-CudaSynth wiki!
+Click on one of the pages shown on the right.
