@@ -10,9 +10,9 @@ The additive synthesizer should have the following features, applied mostly in t
 Step 1 is pretty straightforward. The number of partials should be *fixed* (e.g. 256). They can be filtered by frequency in a later step.
 
 Step 2 requires these parameters:
-* Number of voices (could be a fixed upper-limit if that makes things simpler)
-* Detune spread
-* Phase spread
+* Number of voices (could be a fixed upper-limit if that makes things simpler)  
+* Detune spread  
+* Phase spread  
 Detune and phase spread could be applied in a number of ways, which will be experimented with. 1: each PARTIAL is detuned by `rand(detuneSpread)` and phase shifted similarly. 2: each VOICE is detuned & shifted as a whole. Or 3: some combination of the above.
 
 The goal of step 3 is to create a function A(t, idx) to describe the amplitude of the partial at index idx and time t.
