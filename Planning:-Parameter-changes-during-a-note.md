@@ -1,6 +1,6 @@
 It's obvious how parameters like detune, etc, should behave when changed mid-note, but what about things like ADSR volume envelopes?
 
-Mainly, what if the note is 1 second in, we're in the sustain phase, and the attack phase is changed to take 10 seconds - should volume be changed back to into the attack phase? Or should it only affect future stages? Or should it not even effect this note?
+Mainly, what if the note is 1 second in, we're in the sustain phase, and the attack phase is changed to take 10 seconds - should volume be changed back to into the attack phase? Or should it only affect future stages? Or should it not even affect this note?
 
 The first one could create some weird bumps in the amplitude - repeatedly passing the peak. The third option is the least computationally-intensive, since we can cache slopes, etc.
 
