@@ -13,7 +13,9 @@ Step 2 requires these parameters:
 * Number of voices (could be a fixed upper-limit if that makes things simpler)  
 * Detune spread  
 * Phase spread  
-Detune and phase spread could be applied in a number of ways, which will be experimented with. 1: each PARTIAL is detuned by `rand(detuneSpread)` and phase shifted similarly. 2: each VOICE is detuned & shifted as a whole. Or 3: some combination of the above.
+
+Detune and phase spread could be applied in a number of ways, which will be experimented with. 1: each PARTIAL is detuned by `rand(detuneSpread)` and phase shifted similarly. 2: each VOICE is detuned & shifted as a whole. Or 3: some combination of the above.  
+Whole-voice detune has many applications, like in supersaws, so I think that's at least something that should be attempted.
 
 The goal of step 3 is to create a function A(t, idx) to describe the amplitude of the partial at index idx and time t.
 Step 3 requires the following:
