@@ -8,7 +8,7 @@ We need to determine the appropriate control scheme for each of these scenarios.
 
 Partial Volume Envelope
 --------
-A decent control scheme is `env(idx, t) = ADSR(idx, t) * (1+LfoDepth*sin(LfoPhase(idx, t)).
+A decent control scheme is `env(idx, t) = ADSR(idx, t) * (1+LfoDepth*sin(LfoPhase(idx, t))`.
 
 ADSR(t) is already pretty well-defined: basic ADSR envelope with duration stretched by a factor influenced by `idx`.
 
