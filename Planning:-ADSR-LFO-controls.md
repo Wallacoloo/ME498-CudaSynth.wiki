@@ -14,7 +14,7 @@ ADSR(t) is already pretty well-defined: basic ADSR envelope with duration stretc
 
 `LfoPhase(idx, t)` is currently just some constant multiplied by t, such that all partials have the same LFO frequency. For volume / panning, it would be beneficial to have something like the ADSR `stretch` parameter also for LFO. This could be linked to the ADSR stretch knob for UI simplicity, though that doesn't have any performance benefits. It would actually be very useful to have the frequency be controlled by an ADSR envelope.
 
-`LfoDepth` could also be more usable if it were controlled via an ADSR. However, it need not start and end at a level of 0. If we define a 3-point envelope, that may give sufficient control: startLevel, attackTime, sustainLevel, releaseLevel, releaseTime (plus a stretch parameter). The envelope becomes a linear interpolation from start to sustain, and then sustain to release when the note is released. This also solves the issue of needing another knob for the total depth.
+`LfoDepth` could also be more usable if it were controlled via an ADSR. However, it need not start and end at a level of 0. If we define a 3-point envelope, that may give sufficient control: startLevel, attackTime, sustainLevel, releaseLevel, releaseTime (plus a stretch parameter). The envelope becomes a linear interpolation from start to sustain, and then sustain to release when the note is released. This also solves the issue of needing another knob for the total depth. This new envelope type would be better for the LFO frequency control as well.
 
 This could be compatible with the other ADSR by modifying the other implementation to support a release level, and then setting A=0, multiplying *everything* by startLevel, D=attackTime, S=sustainLevel/startLevel, R=releaseTime, and then releaseLevel=releaseLevel/startLevel.
 
@@ -24,8 +24,14 @@ The simplest control scheme is `offset(t) = ADSR(t) + LfoDepth*sin(LfoPhase(t))`
 
 Just like with the volume envelope, it would be more useful if LfoDepth were controlled via an ADSR-like envelope. The one described above should work fine, just without the frequency-specific stretch parameters.
 
+Detune Level
+--------
+Per-partial detuning can be accomplished via `detune(t) = (1+depth*rand(idx, seed))*(ADSR(idx, t) + LfoDepth*sin(LfoPhase(idx, t))`
+
+`Depth` and `seed` can be constant (or automated externally). `LfoDepth` and `LfoFrequency` should be ASR-type envelopes just like in the volume envelope.
+
 Implementation
 --------
-Having ADSR controls for both LFO depth & frequency in the volume envelope means at least 10 parameters, so it should probably be considered as a different "stage" than the ADSR volume envelope. On the other hand, LfoDepth can be configured to initially just display a constant until clicked to expand, as could the LFO frequency. Then the interface becomes manageable.
+Having ADSR controls for both LFO depth & frequency in the volume envelope means at least 10 parameters, so maybe it should be considered as a different "stage" than the ADSR volume envelope. On the other hand, LfoDepth can be configured to initially just display a constant until clicked to expand, as could the LFO frequency. Then the interface becomes manageable.
 
-For the frequency-based filtering, it only really makes sense if ADSR and LFO are all displayed together. Therefore, for consistency, it seems better to organize them the same way for the volume enveloping.
+For the frequency-based filtering, as well as detune envelope, it only really makes sense if ADSR and LFO are all displayed together. Therefore, for consistency, it seems better to organize them the same way for the volume enveloping.
