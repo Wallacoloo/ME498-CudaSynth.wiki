@@ -26,9 +26,11 @@ Just like with the volume envelope, it would be more useful if LfoDepth were con
 
 Detune Level
 --------
-Per-partial detuning can be accomplished via `detune(t) = (1+depth*rand(idx, seed))*(ADSR(idx, t) + LfoDepth*sin(LfoPhase(idx, t))`
+Per-partial detuning can be accomplished via `detune(t) = depth*rand(idx, seed)*(ADSR(idx, t) + LfoDepth*sin(LfoPhase(idx, t))`. Note that this is separate from pitch-bending.
 
-`Depth` and `seed` can be constant (or automated externally). `LfoDepth` and `LfoFrequency` should be ASR-type envelopes just like in the volume envelope.
+`Depth` and `seed` can be constant (or automated externally). `LfoDepth` and `LfoFrequency` should be ASR-type envelopes just like in the volume envelope. In fact, the depth parameter can be moved right into the ADSR envelope. Then we just have `detune(t) = rand(idx, seed)*(ADSR(idx, t) + LfoDepth*sin(LfoPhase(idx, t))`.
+
+It's not obvious to me if the LFO should be multiplied by the random value, or added as above. The former would create more "randomness", whereas the latter would have more predictability, as the entire sound gets detuned together, or as a sweep-type function. Keeping it as addition allows for one to detune the entire sound as one, detune the individual harmonics randomly, OR do some mix of the two, so it seems the best method.
 
 Implementation
 --------
